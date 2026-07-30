@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Country and State and Capital">
+        <div class="slds-p-around_medium">
+        <lightning-combobox
+        label="Country"
+        value={selectedCountry}
+        options={countryOptions}
+        placeholder="Select Country"
+        onchange={handleCountryChange}
+        >
+        </lightning-combobox>
+        <template if:true={isCountrySelected}>
+            <div class="slds-form-element__label">Country Capital</div>
+            <lightning-formatted-text
+            value={countryCapital}>
+            </lightning-formatted-text>
+        </template>
+    </br>
+        <template if:true={isCountrySelected}>
+            <lightning-combobox
+            label="States"
+            value={selectedState}
+            options={stateOptions}
+            placeholder="Select a State"
+            onchange={handleStateChange}
+            >
+            </lightning-combobox>
+        </template>
+    </br>
+        <template if:true={isStateSelected}>
+            <div class="slds-form-element__label">State Capital</div>
+            <lightning-formatted-text
+            value={stateCapital}>
+            </lightning-formatted-text>
+        </template>
+    </div> 
+    </lightning-card>
+</template>
