@@ -18,9 +18,9 @@ export default class CountryState extends LightningElement {
     stateCapital;
 
     async connectedCallback(){
-        await this.getCountries();
+        await this.loadCountries();
     }
-    async getCountries(){
+    async loadCountries(){
         if (this.isLoading ){
             return;
         } else {
