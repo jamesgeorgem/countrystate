@@ -9,75 +9,82 @@ import getStateCapital from '@salesforce/apex/CountryController.getStateCapital'
 
 
 export default class CountryState extends LightningElement {
-    
-    selectedCountry;
-    selectedState;
+    countryOptions = [];
+    stateOptions = [];
+    isLoading = false;
     countryCapital;
-    stateCapital;
     isCountrySelected = false;
     isStateSelected = false;
+    stateCapital;
 
-
-    countryOptions = [];
-    
-    stateOptions = [];
-
-    @wire(getCountriesTest)
-    wiredCountriesTest({data, error}) {
-        
+    async connectedCallback(){
+        await this.getCountries();
     }
-
-    @wire(getCountries)
-    wiredCountries({data, error}) {
-        if (data) {
-            this.countryOptions = data.map(country =>{
+    async getCountries(){
+        if (this.isLoading ){
+            return;
+        } else {
+            this.isLoading = true;
+        }
+        try {
+            const data = await getCountries();
+            if (data){
+                this.countryOptions = data.map(country => {
                 return {
                     label: country.Name,
                     value: country.Id
                 };
-            })
-        }
-        else if (error) {
-            alert('error on get countries');
-        }
-    }
-
-   @wire(getStates, {countryId:'$selectedCountry'})
-   wiredgetStates({data,error}) {
-    console.log('Data==>'+ JSON.stringify(data));
-    if (data) {
-        this.stateOptions = data.map(state =>{
-            return {
-                label : state.Name,
-                value : state.Id
+            });
             }
-        });
+        }
+        catch (error){
+            console.log('Error loading countries', error);
+        }
+        finally{
+            this.isLoading = false;
+        }
     }
-   } 
 
-   @wire(getCountryCapital, {countryId:'$selectedCountry'})
-   wiredCountryCapital({data,error}) {
-    if (data) {
-        this.countryCapital = data;
+    async loadCountryCapital(countryId){
+        this.countryCapital = await(getCountryCapital({
+            countryId
+        }))
     }
-   }
-   //JGM CODE
-   @wire(getStateCapital, {stateId:'$selectedState'})
-   wiredStateCapital({data,error}) {
-    console.log('getStateCapital loaded' +  ' data ='+JSON.stringify(data));
-    if (data) {
-        this.stateCapital = data;
+
+    async loadStates(countryId){
+        try{
+            const data = await getStates({countryId});
+            if (data) {
+                this.stateOptions = data.map(state =>{
+                    return {
+                        label : state.Name,
+                        value : state.Id
+                    };
+                });
+            }
+        }
+        catch (error){
+            console.log('Error in loadStates method')
+        }
     }
-   }
+
+    async loadStateCapital(stateId) {
+        const data = await getStateCapital({stateId});
+        if (data) {
+            this.stateCapital = data;
+        }
+    }
 
     handleCountryChange(event) {
         this.selectedCountry = event.detail.value;
         this.isCountrySelected = true;
-        this.selectedState = null;
+        this.loadCountryCapital(this.selectedCountry);
+        this.loadStates(this.selectedCountry);
     }
 
-    handleStateChange(event){
+    handleStateChange(event) {
         this.selectedState = event.detail.value;
         this.isStateSelected = true;
+        this.loadStateCapital(this.selectedState);
     }
 }

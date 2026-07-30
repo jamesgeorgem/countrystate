@@ -9,12 +9,14 @@
         onchange={handleCountryChange}
         >
         </lightning-combobox>
+        
         <template if:true={isCountrySelected}>
             <div class="slds-form-element__label">Country Capital</div>
             <lightning-formatted-text
             value={countryCapital}>
             </lightning-formatted-text>
         </template>
+        
     </br>
         <template if:true={isCountrySelected}>
             <lightning-combobox

@@ -17,7 +17,6 @@ public with sharing class CountryController {
         List<State__c> countryStates = [
             SELECT Id, Name
             FROM State__c
-            //WHERE  Country__c =: countryId
             WHERE  Country__r.Id =: countryId
             ORDER BY Name
             ];
@@ -27,7 +26,6 @@ public with sharing class CountryController {
     @AuraEnabled(cacheable=true)
     public static String getStateCapital(Id stateId){
         try {
-            System.debug('StateId==>'+stateId);
             List<State__c> states = [
             SELECT Id, Name, Capital__c
             FROM State__c
@@ -56,7 +54,6 @@ public with sharing class CountryController {
                 System.debug('countryCapitalList[0].Capital__c ='+countryCapitalList[0].Capital__c);
                 return countryCapitalList[0].Capital__c;
             }
-            System.debug('return null');
             return null;
     }
 
