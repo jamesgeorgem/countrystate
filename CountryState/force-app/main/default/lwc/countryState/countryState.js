@@ -21,6 +21,10 @@ const GET_COUNTRIES = gql`
     }
 `;
 
+const GET_COUNTRY_CAPITAL = gql`
+
+`;
+
 export default class CountryState extends LightningElement {
 
     countryOptions = [];
