@@ -82,11 +82,17 @@ export default class CountryState extends LightningElement {
     selectedState = '';
     countryCapital = '';
     stateCapital = '';
-    isCountrySelected = false;
-    isStateSelected = false;
     countryCapitalVariables = { countryId: '' };
     stateVariables = { countryId: '' };
     stateCapitalVariables = { stateId: '' };
+
+    get isCountrySelected() {
+        return Boolean(this.selectedCountry);
+    }
+
+    get isStateSelected() {
+        return Boolean(this.selectedState);
+    }
 
     @wire(graphql, { query: GET_COUNTRIES })
     wiredCountries({ data, errors }) {
@@ -141,8 +147,6 @@ export default class CountryState extends LightningElement {
         this.selectedState = '';
         this.stateOptions = [];
         this.stateCapital = '';
-        this.isCountrySelected = Boolean(this.selectedCountry);
-        this.isStateSelected = false;
         this.countryCapitalVariables = { countryId: this.selectedCountry };
         this.stateVariables = { countryId: this.selectedCountry };
         this.stateCapitalVariables = { stateId: '' };
@@ -150,7 +154,6 @@ export default class CountryState extends LightningElement {
 
     handleStateChange(event) {
         this.selectedState = event.detail.value;
-        this.isStateSelected = Boolean(this.selectedState);
         this.stateCapital = '';
         this.stateCapitalVariables = { stateId: this.selectedState };
     }
